@@ -133,8 +133,9 @@ def open_lehigh_apps(context, headless: bool) -> bool:
     for url, landed in LEHIGH_APPS:
         try:
             page.goto(url)
-            page.wait_for_url(lambda current: current.startswith(landed),
-                              timeout=20_000 if headless else LOGIN_TIMEOUT_MS)
+            # SSO completed during token capture; a stuck optional app must not
+            # consume the remaining MCP login timeout or prevent CourseSite login.
+            page.wait_for_url(lambda current: current.startswith(landed), timeout=20_000)
             page.wait_for_load_state('networkidle')
         except PlaywrightError:
             if headless:
