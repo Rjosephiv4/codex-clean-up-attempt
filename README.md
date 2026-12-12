@@ -161,7 +161,7 @@ CourseLight cannot enable them or create a token for you. If your institution do
 not offer a token, ask its Moodle administrator about permitted access.
 
 ```sh
-git clone https://github.com/Rjosephiv4/codex-clean-up-attempt.git
+git clone --branch codex-clean-up-attempt --single-branch https://github.com/Rjosephiv4/codex-clean-up-attempt.git
 cd codex-clean-up-attempt
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt

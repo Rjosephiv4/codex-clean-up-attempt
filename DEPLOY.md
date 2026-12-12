@@ -8,10 +8,10 @@ Do not copy a filled `.env` or session snapshot to GitHub or share one installat
 
 ## Fresh install on the Mac mini
 
-Run these commands in a terminal **on the Mac mini**, replacing the repository URL after the fork is created:
+Run these commands in a terminal **on the Mac mini**. The cleanup changes are on a review branch until the pull request is merged:
 
 ```sh
-git clone https://github.com/Rjosephiv4/codex-clean-up-attempt.git
+git clone --branch codex-clean-up-attempt --single-branch https://github.com/Rjosephiv4/codex-clean-up-attempt.git
 cd codex-clean-up-attempt
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
