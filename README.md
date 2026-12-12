@@ -1,5 +1,8 @@
 # CourseLight
 
+For the Codex cleanup objective and review scope, see [CLEANUP_PLAN.md](CLEANUP_PLAN.md).
+For local setup and deployment constraints, see [DEPLOY.md](DEPLOY.md).
+
 A small, read-only MCP server for Moodle, including Lehigh CourseSite. Connect
 your own account to an MCP client to look up courses, plan deadlines, understand
 assignment requirements, read Moodle Pages, and review your released grades.
@@ -158,8 +161,8 @@ CourseLight cannot enable them or create a token for you. If your institution do
 not offer a token, ask its Moodle administrator about permitted access.
 
 ```sh
-git clone https://github.com/johnBrereton/CourseLight.git
-cd CourseLight
+git clone --branch codex-clean-up-attempt --single-branch https://github.com/Rjosephiv4/codex-clean-up-attempt.git
+cd codex-clean-up-attempt
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 cp .env.example .env

@@ -159,7 +159,8 @@ def login() -> dict:
     except subprocess.TimeoutExpired:
         raise MoodleError('login_timeout', 'Sign-in timed out. Ask the user to call login again and finish signing in.') from None
     if result.returncode != 0:
-        raise MoodleError('login_failed', 'Sign-in was not completed. Ask the user to try again, or run login.py in a terminal.')
+        raise MoodleError('login_failed', 'Sign-in was not completed. Run login.py in a terminal for details. '
+                          'A MOODLE_TOKEN set in the MCP environment takes precedence over .env.')
     reset_client()
     return {'signed_in_as': client().identity().get('fullname'), 'site': client().url}
 
